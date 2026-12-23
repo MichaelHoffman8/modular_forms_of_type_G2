@@ -30,6 +30,7 @@ def fmt(c):
     return "%s%s%si" % (a, "+" if b > 0 else "-", abs(b))
 
 def write_comparison(n, r_orig, r_v6, t_orig, t_v6):
+    n = int(n)
     keys = sorted(set(r_orig.keys()) | set(r_v6.keys()), key=lambda k: tuple(int(z) for z in k))
     rows = []
     for k in keys:
@@ -83,7 +84,7 @@ def write_comparison(n, r_orig, r_v6, t_orig, t_v6):
 
 log("==== start: n = %s, m_list = %s ====" % (ns, m_list))
 
-for n in ns:
+for n in [int(z) for z in ns]:
     # --- v6 (fast) ---
     t = walltime()
     r_v6 = G2_FC_dict_I_v6(n, m_list, X1, Y1, nproc=10)
