@@ -1,0 +1,8 @@
+n = 4, m_list = [2], original: not run, v6: 0.05 s
+
+   b    c     d   m  original    v6          match
+   0   -1     0   2  None        -336        None
+   1   -1     0   2  None        720         None
+   0   -2    -1   2  None        720         None
+   0   -2     0   2  None        80640       None
+   0   -2     1   2  None        720         None
