@@ -6,3 +6,20 @@
 2026-12-22 18:37:53  ==== start: n = [3, 4, 5, 6, 7], m_list = [0, 1, 2, 3, 4] ====
 2026-12-22 18:37:53  n=3  v6 (10 processes): 0.03 s, 2 keys
 2026-12-22 18:37:53  n=3  original: loaded saved result reference/orig_n3.sobj
+2026-12-22 18:39:51  ==== start: n = [3, 4, 5, 6, 7], m_list = [0, 1, 2, 3, 4] ====
+2026-12-22 18:39:51  n=3  v6 (10 processes): 0.03 s, 2 keys
+2026-12-22 18:39:51  n=3  original: loaded saved result reference/orig_n3.sobj
+2026-12-22 18:39:51  n=3  original == v6 : True   (tables written to reference/compare_n3.csv/.json/.txt)
+2026-12-22 18:39:51  n=4  v6 (10 processes): 0.04 s, 5 keys
+2026-12-22 18:40:01  n=4  original: 10.1 s, 5 keys, speedup v6 vs original: 263x
+2026-12-22 18:40:01  n=4  original == v6 : True   (tables written to reference/compare_n4.csv/.json/.txt)
+2026-12-22 18:40:01  n=5  v6 (10 processes): 0.04 s, 8 keys
+2026-12-22 18:40:26  n=5  original: 25.5 s, 8 keys, speedup v6 vs original: 658x
+2026-12-22 18:40:26  n=5  original == v6 : True   (tables written to reference/compare_n5.csv/.json/.txt)
+2026-12-22 18:40:26  n=6  v6 (10 processes): 0.13 s, 11 keys
+2026-12-22 18:53:06  n=6  original: 759.2 s, 11 keys, speedup v6 vs original: 5893x
+2026-12-22 18:53:06  n=6  original == v6 : True   (tables written to reference/compare_n6.csv/.json/.txt)
+2026-12-22 18:53:06  n=7  v6 (10 processes): 0.25 s, 16 keys
+2026-12-22 19:30:51  n=7  original: 2264.8 s, 16 keys, speedup v6 vs original: 9208x
+2026-12-22 19:30:51  n=7  original == v6 : True   (tables written to reference/compare_n7.csv/.json/.txt)
+2026-12-22 19:30:51  ==== done ====
