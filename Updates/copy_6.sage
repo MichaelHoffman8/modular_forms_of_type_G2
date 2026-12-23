@@ -556,6 +556,77 @@ def list_to_oct_pair_E(list_1_2,list_1_3,list_2_1,X,Y):
     return [gX_E,gY_E]
 
 #for this function, x,y is a singular pair in the vector notation, such as x=XX and y=YY.  m_list is a list of non-negative integers. the function computes Fourier coefficients of Theta_I(m;x,y) for m in the m_list.  (This is a modular form on G2 of weight 4+m.)  It computes these Fourier coefficients for all positive discriminant monic integral binary cubics f(u,v) = u^3 + bu^2v+cuv^3+dv^3 with b in {0,1} and b^2-2c <= n.  The output is a dictionary with keys (b,c,d) and corresponding value a vector of the coefficients.  The j-th component of this vector corresponds to the j-th entry in m_list.  These coefficients are always elements of the quadratic field K.
+def G2_FC_dict_I(n, m_list, x, y):
+    L=len(m_list)
+    coeff_dict = initialize_dict4(n,L)
+    TVx3 = matrix_list_to_matrix(t3_cox_trilinear2, x[3])
+    TVx4 = matrix_list_to_matrix(t3_cox_trilinear2, x[4])
+    TVx5 = matrix_list_to_matrix(t3_cox_trilinear2, x[5])
+    TVy3 = matrix_list_to_matrix(t3_cox_trilinear2, y[3])
+    TVy4 = matrix_list_to_matrix(t3_cox_trilinear2, y[4])
+    TVy5 = matrix_list_to_matrix(t3_cox_trilinear2, y[5])
+    Qx3 = Q_E8_gram * x[3]
+    Qx4 = Q_E8_gram * x[4]
+    Qx5 = Q_E8_gram * x[5]
+    Qy3 = Q_E8_gram * y[3]
+    Qy4 = Q_E8_gram * y[4]
+    Qy5 = Q_E8_gram * y[5]
+    Q_E8 = QuadraticForm(ZZ, Q_E8_gram)
+    short_vecs = Q_E8.short_vector_list_up_to_length(floor(n / 2) + 1, up_to_sign_flag=False)
+    for n1 in range(floor(n / 2) + 1):
+        for v1 in short_vecs[n1]:
+            # do stuff that just depends on v1
+            TVv1 = matrix_list_to_matrix(t3_cox_trilinear2, v1)
+            v1Qx3 = v1 * Qx3
+            v1Qy3 = v1 * Qy3
+            TVy4_v1 = TVy4 * v1
+            v1_TVy5 = v1 * TVy5
+            TVx4_v1 = TVx4 * v1
+            v1_TVx5 = v1 * TVx5
+            for n2 in range(floor((n - 2 * n1) / 2) + 1):
+                for v2 in short_vecs[n2]:
+                    # do stuff that depends just on v1 and v2
+                    TVv1v2 = v2 * TVv1
+                    v2Qx4 = v2 * Qx4
+                    v2Qy4 = v2 * Qy4
+                    v2_TVy3 = v2 * TVy3  # slow
+                    v1_TVy5_v2 = v1_TVy5 * v2
+                    v2_TVx3 = v2 * TVx3  # slow
+                    v1_TVx5_v2 = v1_TVx5 * v2
+                    for n3 in range(floor((n - 2 * n1 - 2 * n2) / 2) + 1):
+                        for v3 in short_vecs[n3]:
+                            # do stuff that depends just on v1, v2, v3
+                            TVv1v2_v3 = TVv1v2 * v3
+                            v3Qx5 = v3 * Qx5
+                            v3Qy5 = v3 * Qy5
+                            TTy3 = v2_TVy3 * v3 + v3 * TVy4_v1 + v1_TVy5_v2
+                            TTx3 = v2_TVx3 * v3 + v3 * TVx4_v1 + v1_TVx5_v2
+                            temp1 = floor(sqrt(n - 2 * n1 - 2 * n2 - 2 * n3))
+                            for u1 in range(-temp1, temp1 + 1):
+                                temp2 = floor(sqrt(n - 2 * n1 - 2 * n2 - 2 * n3 - u1 ** 2))
+                                for u2 in range(-temp2, temp2 + 1):
+                                    temp3 = floor(sqrt(n - 2 * n1 - 2 * n2 - 2 * n3 - u1 ** 2 - u2 ** 2))
+                                    for u3 in range(-temp3, temp3 + 1):
+                                        d0 = u1 * u2 * u3 - u1 * n1 - u2 * n2 - u3 * n3
+                                        TTx1 = (u2 * u3 - n1) * x[0] + (u3 * u1 - n2) * x[1] + (u1 * u2 - n3) * x[2]
+                                        TTy1 = (u2 * u3 - n1) * y[0] + (u3 * u1 - n2) * y[1] + (u1 * u2 - n3) * y[2]
+                                        Tx0 = u1 * x[0] + u2 * x[1] + u3 * x[2]
+                                        Ty0 = u1 * y[0] + u2 * y[1] + u3 * y[2]
+                                        b = u1 + u2 + u3
+                                        c = u2 * u3 + u3 * u1 + u1 * u2 - (n1 + n2 + n3)
+                                        d = d0 + TVv1v2_v3
+                                        Tx = Tx0 + v1Qx3 + v2Qx4 + v3Qx5
+                                        Ty = Ty0 + v1Qy3 + v2Qy4 + v3Qy5
+                                        TTy2 = u1 * (v1Qy3) + u2 * (v2Qy4) + u3 * (v3Qy5)
+                                        Tsharp_y = TTy1 - TTy2 + TTy3
+                                        TTx2 = u1 * (v1Qx3) + u2 * (v2Qx4) + u3 * (v3Qx5)
+                                        Tsharp_x = TTx1 - TTx2 + TTx3
+                                        val = Tx * Tsharp_y - Ty * Tsharp_x
+                                        val_vector=vector([val^(m_list[j]) for j in range(L)])
+                                        if (b, c, d) in coeff_dict.keys():
+                                            coeff_dict[(b, c, d)] = (coeff_dict[(b, c, d)] + val_vector)
+    return coeff_dict
+
 
 def G2_FC_dict_I_v2(n, m_list, x, y):
     L=len(m_list)

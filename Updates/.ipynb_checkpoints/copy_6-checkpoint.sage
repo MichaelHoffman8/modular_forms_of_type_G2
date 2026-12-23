@@ -556,6 +556,77 @@ def list_to_oct_pair_E(list_1_2,list_1_3,list_2_1,X,Y):
     return [gX_E,gY_E]
 
 #for this function, x,y is a singular pair in the vector notation, such as x=XX and y=YY.  m_list is a list of non-negative integers. the function computes Fourier coefficients of Theta_I(m;x,y) for m in the m_list.  (This is a modular form on G2 of weight 4+m.)  It computes these Fourier coefficients for all positive discriminant monic integral binary cubics f(u,v) = u^3 + bu^2v+cuv^3+dv^3 with b in {0,1} and b^2-2c <= n.  The output is a dictionary with keys (b,c,d) and corresponding value a vector of the coefficients.  The j-th component of this vector corresponds to the j-th entry in m_list.  These coefficients are always elements of the quadratic field K.
+def G2_FC_dict_I(n, m_list, x, y):
+    L=len(m_list)
+    coeff_dict = initialize_dict4(n,L)
+    TVx3 = matrix_list_to_matrix(t3_cox_trilinear2, x[3])
+    TVx4 = matrix_list_to_matrix(t3_cox_trilinear2, x[4])
+    TVx5 = matrix_list_to_matrix(t3_cox_trilinear2, x[5])
+    TVy3 = matrix_list_to_matrix(t3_cox_trilinear2, y[3])
+    TVy4 = matrix_list_to_matrix(t3_cox_trilinear2, y[4])
+    TVy5 = matrix_list_to_matrix(t3_cox_trilinear2, y[5])
+    Qx3 = Q_E8_gram * x[3]
+    Qx4 = Q_E8_gram * x[4]
+    Qx5 = Q_E8_gram * x[5]
+    Qy3 = Q_E8_gram * y[3]
+    Qy4 = Q_E8_gram * y[4]
+    Qy5 = Q_E8_gram * y[5]
+    Q_E8 = QuadraticForm(ZZ, Q_E8_gram)
+    short_vecs = Q_E8.short_vector_list_up_to_length(floor(n / 2) + 1, up_to_sign_flag=False)
+    for n1 in range(floor(n / 2) + 1):
+        for v1 in short_vecs[n1]:
+            # do stuff that just depends on v1
+            TVv1 = matrix_list_to_matrix(t3_cox_trilinear2, v1)
+            v1Qx3 = v1 * Qx3
+            v1Qy3 = v1 * Qy3
+            TVy4_v1 = TVy4 * v1
+            v1_TVy5 = v1 * TVy5
+            TVx4_v1 = TVx4 * v1
+            v1_TVx5 = v1 * TVx5
+            for n2 in range(floor((n - 2 * n1) / 2) + 1):
+                for v2 in short_vecs[n2]:
+                    # do stuff that depends just on v1 and v2
+                    TVv1v2 = v2 * TVv1
+                    v2Qx4 = v2 * Qx4
+                    v2Qy4 = v2 * Qy4
+                    v2_TVy3 = v2 * TVy3  # slow
+                    v1_TVy5_v2 = v1_TVy5 * v2
+                    v2_TVx3 = v2 * TVx3  # slow
+                    v1_TVx5_v2 = v1_TVx5 * v2
+                    for n3 in range(floor((n - 2 * n1 - 2 * n2) / 2) + 1):
+                        for v3 in short_vecs[n3]:
+                            # do stuff that depends just on v1, v2, v3
+                            TVv1v2_v3 = TVv1v2 * v3
+                            v3Qx5 = v3 * Qx5
+                            v3Qy5 = v3 * Qy5
+                            TTy3 = v2_TVy3 * v3 + v3 * TVy4_v1 + v1_TVy5_v2
+                            TTx3 = v2_TVx3 * v3 + v3 * TVx4_v1 + v1_TVx5_v2
+                            temp1 = floor(sqrt(n - 2 * n1 - 2 * n2 - 2 * n3))
+                            for u1 in range(-temp1, temp1 + 1):
+                                temp2 = floor(sqrt(n - 2 * n1 - 2 * n2 - 2 * n3 - u1 ** 2))
+                                for u2 in range(-temp2, temp2 + 1):
+                                    temp3 = floor(sqrt(n - 2 * n1 - 2 * n2 - 2 * n3 - u1 ** 2 - u2 ** 2))
+                                    for u3 in range(-temp3, temp3 + 1):
+                                        d0 = u1 * u2 * u3 - u1 * n1 - u2 * n2 - u3 * n3
+                                        TTx1 = (u2 * u3 - n1) * x[0] + (u3 * u1 - n2) * x[1] + (u1 * u2 - n3) * x[2]
+                                        TTy1 = (u2 * u3 - n1) * y[0] + (u3 * u1 - n2) * y[1] + (u1 * u2 - n3) * y[2]
+                                        Tx0 = u1 * x[0] + u2 * x[1] + u3 * x[2]
+                                        Ty0 = u1 * y[0] + u2 * y[1] + u3 * y[2]
+                                        b = u1 + u2 + u3
+                                        c = u2 * u3 + u3 * u1 + u1 * u2 - (n1 + n2 + n3)
+                                        d = d0 + TVv1v2_v3
+                                        Tx = Tx0 + v1Qx3 + v2Qx4 + v3Qx5
+                                        Ty = Ty0 + v1Qy3 + v2Qy4 + v3Qy5
+                                        TTy2 = u1 * (v1Qy3) + u2 * (v2Qy4) + u3 * (v3Qy5)
+                                        Tsharp_y = TTy1 - TTy2 + TTy3
+                                        TTx2 = u1 * (v1Qx3) + u2 * (v2Qx4) + u3 * (v3Qx5)
+                                        Tsharp_x = TTx1 - TTx2 + TTx3
+                                        val = Tx * Tsharp_y - Ty * Tsharp_x
+                                        val_vector=vector([val^(m_list[j]) for j in range(L)])
+                                        if (b, c, d) in coeff_dict.keys():
+                                            coeff_dict[(b, c, d)] = (coeff_dict[(b, c, d)] + val_vector)
+    return coeff_dict
+
 
 def G2_FC_dict_I_v2(n, m_list, x, y):
     L=len(m_list)
@@ -1530,6 +1601,186 @@ def G2_FC_dict_I_v5(n, m_list, x, y, nproc=None):
             p.join()
         if err is not None:
             raise RuntimeError("a worker process failed:\n" + err)
+
+    # ===== (C) back to K: val = (re + im*t)/D^2, then sum(count * val^m) =====
+    Dsq = ZZ(D) ** 2
+    tgen = K.gen()
+    for key, h in hist.items():
+        if h:
+            vals = [((ZZ(r) + ZZ(i) * tgen) / Dsq, cnt) for (r, i), cnt in h.items()]
+            coeff_dict[key] = vector([sum(cnt * val ** m for val, cnt in vals) for m in m_list])
+    return coeff_dict
+
+# Attempting to use Cython to speed things up by deferring to C/Cython
+
+def G2_FC_dict_I_v6(n, m_list, x, y, nproc=None):
+    import math
+    from operator import mul
+    L = len(m_list)
+    coeff_dict = initialize_dict4(n, L)
+    n = int(n)
+
+    # ===== (A1) convert Sage data to Gaussian integers (pairs of Python ints), scaled by D =====
+    allK = [K(e) for e in list(x[0:3]) + list(x[3]) + list(x[4]) + list(x[5])
+            + list(y[0:3]) + list(y[3]) + list(y[4]) + list(y[5])]
+    D = ZZ(1)
+    for e in allK:
+        for q in e.list():
+            D = lcm(D, QQ(q).denominator())
+    D = int(D)
+    def gi(e):
+        a, b = K(e).list()
+        return (int(QQ(a) * D), int(QQ(b) * D))
+    x0 = [gi(x[k]) for k in range(3)]
+    y0 = [gi(y[k]) for k in range(3)]
+    x3 = [gi(e) for e in x[3]]; x4 = [gi(e) for e in x[4]]; x5 = [gi(e) for e in x[5]]
+    y3 = [gi(e) for e in y[3]]; y4 = [gi(e) for e in y[4]]; y5 = [gi(e) for e in y[5]]
+    T = [[[int(ZZ(t3_cox_trilinear2[j][a, b])) for b in range(8)] for a in range(8)] for j in range(8)]
+    G = [[int(Q_E8_gram[a, b]) for b in range(8)] for a in range(8)]
+    Q_E8 = QuadraticForm(ZZ, Q_E8_gram)
+    short_vecs = Q_E8.short_vector_list_up_to_length(floor(n / 2) + 1, up_to_sign_flag=False)
+    sv = [[tuple(int(c) for c in v) for v in shell] for shell in short_vecs]
+
+    # ===== (A2) plain Python from here on =====
+    def dot(u, w):
+        return sum(map(mul, u, w))
+    def transpose(M):
+        return [list(col) for col in zip(*M)]
+    def split(vec):                       # list of (re,im) -> (list of re, list of im)
+        return [p[0] for p in vec], [p[1] for p in vec]
+    def tv(vec):                          # sum_j vec[j]*T[j]  (8x8 ints)
+        return [[sum(vec[j] * T[j][a][b] for j in range(8)) for b in range(8)] for a in range(8)]
+    def Gmul(vec):
+        return [dot(G[a], vec) for a in range(8)]
+    Tcols = [[[T[j][a][b] for j in range(8)] for b in range(8)] for a in range(8)]
+
+    x0r, x0i = split(x0); y0r, y0i = split(y0)
+    x3r, x3i = split(x3); x4r, x4i = split(x4); x5r, x5i = split(x5)
+    y3r, y3i = split(y3); y4r, y4i = split(y4); y5r, y5i = split(y5)
+    Qx3r, Qx3i, Qx4r, Qx4i, Qx5r, Qx5i = [Gmul(v) for v in (x3r, x3i, x4r, x4i, x5r, x5i)]
+    Qy3r, Qy3i, Qy4r, Qy4i, Qy5r, Qy5i = [Gmul(v) for v in (y3r, y3i, y4r, y4i, y5r, y5i)]
+    TVx3r, TVx3i, TVx4r, TVx4i, TVx5r, TVx5i = [tv(v) for v in (x3r, x3i, x4r, x4i, x5r, x5i)]
+    TVy3r, TVy3i, TVy4r, TVy4i, TVy5r, TVy5i = [tv(v) for v in (y3r, y3i, y4r, y4i, y5r, y5i)]
+    TVx3rT, TVx3iT, TVx5rT, TVx5iT = [transpose(M) for M in (TVx3r, TVx3i, TVx5r, TVx5i)]
+    TVy3rT, TVy3iT, TVy5rT, TVy5iT = [transpose(M) for M in (TVy3r, TVy3i, TVy5r, TVy5i)]
+
+    # ===== (A3) hand the data to the compiled kernel (g2_kernel.pyx) =====
+    import numpy as np
+    I64 = np.int64
+    def arr(M):
+        return np.ascontiguousarray(np.array(M, dtype=I64))
+    SHl = [np.array(shell, dtype=I64).reshape(-1, 8) for shell in sv]
+    shsize = np.array([s_.shape[0] for s_ in SHl], dtype=I64)
+    shoff = np.concatenate([[0], np.cumsum(shsize)[:-1]]).astype(I64)
+    SHall = np.ascontiguousarray(np.concatenate(SHl, axis=0))
+    T3 = arr(T)
+    TV3 = arr([TVx3r, TVx3i, TVy3r, TVy3i])
+    TV4 = arr([TVx4r, TVx4i, TVy4r, TVy4i])
+    TV5 = arr([TVx5r, TVx5i, TVy5r, TVy5i])
+    Q3 = arr([Qx3r, Qx3i, Qy3r, Qy3i])
+    Q4 = arr([Qx4r, Qx4i, Qy4r, Qy4i])
+    Q5 = arr([Qx5r, Qx5i, Qy5r, Qy5i])
+    X0 = [x0r, x0i, y0r, y0i]
+
+    # key ids; for every (b,c): which d are allowed, as a table d - dmin -> key id (or -1)
+    keylist = [(int(k_[0]), int(k_[1]), int(k_[2])) for k_ in coeff_dict]
+    bc_ds = {}
+    for kid_, (b_, c_, d_) in enumerate(keylist):
+        bc_ds.setdefault((b_, c_), []).append((d_, kid_))
+    okinfo = {}; okparts = []; pos = 0
+    for bc_, lst_ in bc_ds.items():
+        dmin_ = min(d_ for d_, _ in lst_); dmax_ = max(d_ for d_, _ in lst_)
+        seg = np.full(dmax_ - dmin_ + 1, -1, dtype=np.int32)
+        for d_, kid_ in lst_:
+            seg[d_ - dmin_] = kid_
+        okinfo[bc_] = (pos, dmin_, seg.size)
+        okparts.append(seg); pos += seg.size
+    okkid = np.ascontiguousarray(np.concatenate(okparts))
+
+    # u-points of each (n1,n2,n3), keeping only those whose (b,c) can occur
+    H = n // 2 + 1
+    ucache = {}
+    def upoints(R):
+        if R not in ucache:
+            t_ = math.isqrt(R); pts = []
+            for u1 in range(-t_, t_ + 1):
+                for u2 in range(-t_, t_ + 1):
+                    for b in (0, 1):
+                        u3 = b - u1 - u2
+                        if u1 * u1 + u2 * u2 + u3 * u3 <= R:
+                            pts.append((u1, u2, u3))
+            ucache[R] = pts
+        return ucache[R]
+    pstart = np.zeros(H ** 3, dtype=I64); pcount = np.zeros(H ** 3, dtype=I64)
+    L_u1 = []; L_u2 = []; L_u3 = []; L_dd0 = []; L_off = []; L_sz = []; L_T0 = []; L_S0 = []
+    for n1 in range(H):
+        for n2 in range((n - 2 * n1) // 2 + 1):
+            for n3 in range((n - 2 * n1 - 2 * n2) // 2 + 1):
+                N = n1 + n2 + n3
+                tid = (n1 * H + n2) * H + n3
+                pstart[tid] = len(L_u1)
+                cnt_ = 0
+                for (u1, u2, u3) in upoints(n - 2 * N):
+                    b = u1 + u2 + u3
+                    c = u2 * u3 + u3 * u1 + u1 * u2 - N
+                    if (b, c) not in okinfo:
+                        continue
+                    ooff_, dmin_, osz_ = okinfo[(b, c)]
+                    d0 = u1 * u2 * u3 - u1 * n1 - u2 * n2 - u3 * n3
+                    e1 = u2 * u3 - n1; e2 = u3 * u1 - n2; e3 = u1 * u2 - n3
+                    L_u1.append(u1); L_u2.append(u2); L_u3.append(u3)
+                    L_dd0.append(d0 - dmin_); L_off.append(ooff_); L_sz.append(osz_)
+                    L_T0.append([u1 * z[0] + u2 * z[1] + u3 * z[2] for z in X0])
+                    L_S0.append([e1 * z[0] + e2 * z[1] + e3 * z[2] for z in X0])
+                    cnt_ += 1
+                pcount[tid] = cnt_
+    if not L_u1:
+        L_T0 = [[0, 0, 0, 0]]; L_S0 = [[0, 0, 0, 0]]; L_u1 = [0]; L_u2 = [0]; L_u3 = [0]; L_dd0 = [0]; L_off = [0]; L_sz = [0]
+    kern = G2Kernel(n, SHall, shoff, shsize, T3, TV3, TV4, TV5, Q3, Q4, Q5,
+                    pstart, pcount, arr(L_u1), arr(L_u2), arr(L_u3), arr(L_dd0), arr(L_off), arr(L_sz),
+                    arr(L_T0), arr(L_S0), okkid)
+
+    # ===== (D) run the (n1, v1) tasks, in one process or spread over several =====
+    import os
+    if nproc is None:
+        nproc = os.cpu_count() or 1
+    nproc = max(1, int(nproc))
+    pairs = [(n1, iv) for n1 in range(H) for iv in range(int(shsize[n1]))]
+    def run_tasks(sub):
+        for (n1, iv) in sub:
+            kern.run_v1(n1, iv)
+        return kern.export()
+    results = []
+    if nproc == 1 or len(pairs) < 2 * nproc:
+        results.append(run_tasks(pairs))
+    else:
+        import multiprocessing, traceback
+        ctx = multiprocessing.get_context("fork")
+        q = ctx.Queue()
+        def worker(k):
+            try:
+                q.put((k, run_tasks(pairs[k::nproc]), None))
+            except BaseException:
+                q.put((k, None, traceback.format_exc()))
+        procs = [ctx.Process(target=worker, args=(k,)) for k in range(nproc)]
+        for p in procs:
+            p.start()
+        err = None
+        for _ in range(nproc):                     # read results BEFORE joining
+            k, res, e = q.get()
+            if e is not None:
+                err = e
+            else:
+                results.append(res)
+        for p in procs:
+            p.join()
+        if err is not None:
+            raise RuntimeError("a worker process failed:\n" + err)
+    hist = {kk_: {} for kk_ in keylist}
+    for (kidA, reA, imA, cntA) in results:
+        for a_, r_, i_, c_ in zip(kidA.tolist(), reA.tolist(), imA.tolist(), cntA.tolist()):
+            h_ = hist[keylist[a_]]
+            h_[(r_, i_)] = h_.get((r_, i_), 0) + c_
 
     # ===== (C) back to K: val = (re + im*t)/D^2, then sum(count * val^m) =====
     Dsq = ZZ(D) ** 2
