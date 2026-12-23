@@ -1,7 +1,7 @@
 import os, sys, time, csv, json
 
 load("g2_kernel.pyx")
-load("g2_motives_copy.sage")
+load("copy_6.sage")
 X1, Y1 = list_to_oct_pair_vec([], [], [], Xoct, Yoct)
 m_list = [0, 1, 2, 3, 4]
 
