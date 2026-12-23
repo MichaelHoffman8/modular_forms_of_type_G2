@@ -1,0 +1,5 @@
+n = 3, m_list = [2], original: 0.14 s, v6: 0.02 s
+
+   b    c     d   m  original    v6          match
+   0   -1     0   2  -336        -336        True
+   1   -1     0   2  720         720         True
