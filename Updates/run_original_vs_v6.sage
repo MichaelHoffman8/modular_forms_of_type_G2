@@ -70,8 +70,8 @@ def write_comparison(n, r_orig, r_v6, t_orig, t_v6):
         f.write("original: %s s (%d keys)    v6: %.2f s (%d keys)    all match: %s\n\n" %
                 ("%.1f" % t_orig if t_orig is not None else "n/a", len(r_orig), t_v6, len(r_v6),
                  all(r["match"] for r in rows)))
-        wo = max([len(r["orig"]) for r in rows] + [8])
-        w6 = max([len(r["v6"]) for r in rows] + [8])
+        wo = int(max([len(r["orig"]) for r in rows] + [8]))
+        w6 = int(max([len(r["v6"]) for r in rows] + [8]))
         f.write("%-14s %3s  %-*s  %-*s  %s\n" % ("key (b,c,d)", "m", wo, "original", w6, "v6", "match"))
         f.write("-" * (14 + 3 + wo + w6 + 14) + "\n")
         last = None
