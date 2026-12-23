@@ -54,3 +54,50 @@
 2026-12-23 09:55:54  v6       n=13 nproc=10 run=1  starting ...
 2026-12-23 10:11:11  v6       n=13 nproc=10 run=1  finished: 917.12 s (15.29 min), 72 keys
 2026-12-23 10:11:11  v6       n=14 nproc=10 run=1  starting ...
+2026-12-23 12:25:35  ==== start: m_list = [2], nproc = 10, v6 n = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], original n = [3, 4, 5, 6, 7] ====
+2026-12-23 12:25:35  v6       n=3 already done (RESUME)
+2026-12-23 12:25:35  v6       n=4 already done (RESUME)
+2026-12-23 12:25:35  v6       n=5 already done (RESUME)
+2026-12-23 12:25:35  v6       n=6 already done (RESUME)
+2026-12-23 12:25:35  v6       n=7 already done (RESUME)
+2026-12-23 12:25:35  v6       n=8 already done (RESUME)
+2026-12-23 12:25:35  v6       n=9 already done (RESUME)
+2026-12-23 12:25:35  v6       n=10 already done (RESUME)
+2026-12-23 12:25:35  v6       n=11 already done (RESUME)
+2026-12-23 12:25:35  v6       n=12 already done (RESUME)
+2026-12-23 12:25:35  v6       n=13 already done (RESUME)
+2026-12-23 12:25:35  v6       n=14 nproc=10 run=1  starting ...
+2026-12-23 13:22:53  v6       n=14 nproc=10 run=1  finished: 3437.83 s (57.30 min), 87 keys
+2026-12-23 13:22:53  v6       n=3 nproc=1 run=1  starting ...
+2026-12-23 13:22:53  v6       n=3 nproc=1 run=1  finished: 0.04 s (0.00 min), 2 keys
+2026-12-23 13:22:53  v6       n=4 nproc=1 run=1  starting ...
+2026-12-23 13:22:53  v6       n=4 nproc=1 run=1  finished: 0.03 s (0.00 min), 5 keys
+2026-12-23 13:22:53  v6       n=5 nproc=1 run=1  starting ...
+2026-12-23 13:22:53  v6       n=5 nproc=1 run=1  finished: 0.02 s (0.00 min), 8 keys
+2026-12-23 13:22:53  v6       n=6 nproc=1 run=1  starting ...
+2026-12-23 13:22:54  v6       n=6 nproc=1 run=1  finished: 0.33 s (0.01 min), 11 keys
+2026-12-23 13:22:54  v6       n=7 nproc=1 run=1  starting ...
+2026-12-23 13:22:54  v6       n=7 nproc=1 run=1  finished: 0.75 s (0.01 min), 16 keys
+2026-12-23 13:22:54  v6       n=8 nproc=1 run=1  starting ...
+2026-12-23 13:23:02  v6       n=8 nproc=1 run=1  finished: 7.37 s (0.12 min), 23 keys
+2026-12-23 13:23:02  v6       n=9 nproc=1 run=1  starting ...
+2026-12-23 13:23:20  v6       n=9 nproc=1 run=1  finished: 18.18 s (0.30 min), 30 keys
+2026-12-23 13:23:20  original n=3 nproc=1 run=1  starting ...
+2026-12-23 13:23:20  original n=3 nproc=1 run=1  finished: 0.14 s (0.00 min), 2 keys
+2026-12-23 13:23:20  original n=3  vs v6: IDENTICAL  (2 rows compared, 0 different)
+2026-12-23 13:23:20  original n=4 nproc=1 run=1  starting ...
+2026-12-23 13:23:30  original n=4 nproc=1 run=1  finished: 10.00 s (0.17 min), 5 keys
+2026-12-23 13:23:30  original n=4  vs v6: IDENTICAL  (5 rows compared, 0 different)
+2026-12-23 13:23:30  original n=5 nproc=1 run=1  starting ...
+2026-12-23 13:23:54  original n=5 nproc=1 run=1  finished: 23.44 s (0.39 min), 8 keys
+2026-12-23 13:23:54  original n=5  vs v6: IDENTICAL  (8 rows compared, 0 different)
+2026-12-23 13:23:54  original n=6 nproc=1 run=1  starting ...
+2026-12-23 13:35:50  original n=6 nproc=1 run=1  finished: 716.47 s (11.94 min), 11 keys
+2026-12-23 13:35:50  original n=6  vs v6: IDENTICAL  (11 rows compared, 0 different)
+2026-12-23 13:35:50  original n=7 nproc=1 run=1  starting ...
+2026-12-23 14:08:58  original n=7 nproc=1 run=1  finished: 1988.45 s (33.14 min), 16 keys
+2026-12-23 14:08:58  original n=7  vs v6: IDENTICAL  (16 rows compared, 0 different)
+2026-12-23 14:08:58  ---- final checks ----
+2026-12-23 14:08:58  v6 values independent of n for all 87 keys: yes
+2026-12-23 14:08:58  summary written to results_m2/SUMMARY.txt
+2026-12-23 14:08:58  ==== done ====

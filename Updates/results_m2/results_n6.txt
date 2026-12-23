@@ -1,14 +1,14 @@
-n = 6, m_list = [2], original: not run, v6: 0.14 s
+n = 6, m_list = [2], original: 716.47 s, v6: 0.14 s
 
    b    c     d   m  original    v6          match
-   0   -1     0   2  None        -336        None
-   1   -1     0   2  None        720         None
-   0   -2    -1   2  None        720         None
-   0   -2     0   2  None        80640       None
-   0   -2     1   2  None        720         None
-   1   -2    -2   2  None        -1440       None
-   1   -2    -1   2  None        604800      None
-   1   -2     0   2  None        -3024       None
-   0   -3    -1   2  None        2332800     None
-   0   -3     0   2  None        77760       None
-   0   -3     1   2  None        2332800     None
+   0   -1     0   2  -336        -336        True
+   1   -1     0   2  720         720         True
+   0   -2    -1   2  720         720         True
+   0   -2     0   2  80640       80640       True
+   0   -2     1   2  720         720         True
+   1   -2    -2   2  -1440       -1440       True
+   1   -2    -1   2  604800      604800      True
+   1   -2     0   2  -3024       -3024       True
+   0   -3    -1   2  2332800     2332800     True
+   0   -3     0   2  77760       77760       True
+   0   -3     1   2  2332800     2332800     True
