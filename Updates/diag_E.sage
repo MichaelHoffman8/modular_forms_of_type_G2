@@ -97,6 +97,7 @@ for n in N_LIST:
         if done >= SAMPLE_ITERS:
             break
     t_s = time.perf_counter() - t0
+    log("distinct keys seen in sample (first 10): %s" % sorted(distinct)[:10])
     hit_frac = hits / max(done, 1)
     log("sample of %d iterations (integer part only, %.1f s = %.0f microseconds per iteration): %d hit a valid key (%.1f%%), %d distinct keys seen" % (
         done, t_s, 1e6 * t_s / max(done, 1), hits, 100.0 * hit_frac, len(distinct)))
@@ -106,13 +107,13 @@ for n in N_LIST:
     res = G2_FC_dict_E(split, X1_E, Y1_E, n, M_LIST)
     t_fc = time.perf_counter() - t0
     log("ORIGINAL G2_FC_dict_E: %.1f s (%.2f min)   (max RSS %.2f GB)" % (t_fc, t_fc / 60.0, rss_gb()))
-    ref = {"n": n, "m_list": M_LIST, "seconds": t_fc,
+    save(res, os.path.join(OUT, "E_orig_n%d.sobj" % n))
+    ref = {"n": n, "m_list": [int(m) for m in M_LIST], "seconds": t_fc,
            "rows": [{"b": int(k[0]), "c": int(k[1]), "d": int(k[2]), "values": [str(z) for z in v]} for k, v in sorted(res.items())]}
     json.dump(ref, open(os.path.join(OUT, "E_orig_n%d.json" % n), "w"), indent=1)
     nz = [(k, [str(z) for z in v]) for k, v in sorted(res.items()) if any(z != 0 for z in v)]
     log("nonzero keys: %d of %d" % (len(nz), len(res)))
     for k, v in nz: log("   %s -> %s" % (k, v))
-    save(res, os.path.join(OUT, "E_orig_n%d.sobj" % n))
 
     if n <= PROFILE_MAXN:
         pr = cProfile.Profile(); pr.enable()

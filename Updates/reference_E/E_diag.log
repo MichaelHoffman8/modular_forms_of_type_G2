@@ -4,3 +4,11 @@
 2026-12-23 19:58:45  vectors per norm 0..4: [1, 0, 0, 1640, 119574]
 2026-12-23 19:58:47  vec_list_to_dict2: 1.6 s;  groups = 14159,  loop iterations (vectors with B in {0,1}) = 118756  (98.0% of all vectors)
 2026-12-23 19:58:47  group sizes: min 1, median 1, max 1261   (max RSS so far 0.63 GB)
+2026-12-23 20:01:10  ==== start, N_LIST = [4, 5], m_list = [1, 3, 5, 7] ====
+2026-12-23 20:01:10  ---- n = 4 ----
+2026-12-23 20:01:11  short vectors: 1.0 s, flatten: 0.0 s, number of vectors = 121215   (max RSS so far 0.57 GB)
+2026-12-23 20:01:11  vectors per norm 0..4: [1, 0, 0, 1640, 119574]
+2026-12-23 20:01:13  vec_list_to_dict2: 1.6 s;  groups = 14159,  loop iterations (vectors with B in {0,1}) = 118756  (98.0% of all vectors)
+2026-12-23 20:01:13  group sizes: min 1, median 1, max 1261   (max RSS so far 0.63 GB)
+2026-12-23 20:01:24  sample of 118756 iterations (integer part only, 11.1 s = 93 microseconds per iteration): 117936 hit a valid key (99.3%), 1 distinct keys seen
+2026-12-23 20:02:00  ORIGINAL G2_FC_dict_E: 35.8 s (0.60 min)   (max RSS 0.63 GB)
