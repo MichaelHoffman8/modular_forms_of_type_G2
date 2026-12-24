@@ -71,7 +71,7 @@ for n in N_LIST:
     beta_pair = beta_vec * Q_E8_gram
     beta_star_pair = beta_star_vec * Q_E8_gram
     beta_trilinear = matrix_list_to_matrix(t3_cox_trilinear2, beta_vec)
-    random.seed(1)
+    random.seed(int(1))
     keys_list = list(split.keys()); random.shuffle(keys_list)
     done = 0; hits = 0; distinct = set(); t0 = time.perf_counter()
     for key in keys_list:
