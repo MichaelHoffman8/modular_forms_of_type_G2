@@ -1,0 +1,3 @@
+A: results_m2/results_n14.json  (87 entries, 0 skipped -> 57 GL2(Z)-orbits)
+B: MonicForms_300_list.txt  (0 entries, 0 skipped -> 0 GL2(Z)-orbits)
+common orbits: 0   only in A: 57   only in B: 0
