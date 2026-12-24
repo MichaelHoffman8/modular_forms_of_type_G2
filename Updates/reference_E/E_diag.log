@@ -12,3 +12,113 @@
 2026-12-23 20:01:13  group sizes: min 1, median 1, max 1261   (max RSS so far 0.63 GB)
 2026-12-23 20:01:24  sample of 118756 iterations (integer part only, 11.1 s = 93 microseconds per iteration): 117936 hit a valid key (99.3%), 1 distinct keys seen
 2026-12-23 20:02:00  ORIGINAL G2_FC_dict_E: 35.8 s (0.60 min)   (max RSS 0.63 GB)
+2026-12-23 20:05:57  ==== start, N_LIST = [4, 5], m_list = [1, 3, 5, 7] ====
+2026-12-23 20:05:57  ---- n = 4 ----
+2026-12-23 20:05:58  short vectors: 1.0 s, flatten: 0.0 s, number of vectors = 121215   (max RSS so far 0.57 GB)
+2026-12-23 20:05:58  vectors per norm 0..4: [1, 0, 0, 1640, 119574]
+2026-12-23 20:06:00  vec_list_to_dict2: 1.6 s;  groups = 14159,  loop iterations (vectors with B in {0,1}) = 118756  (98.0% of all vectors)
+2026-12-23 20:06:00  group sizes: min 1, median 1, max 1261   (max RSS so far 0.63 GB)
+2026-12-23 20:06:11  distinct keys seen in sample (first 10): [(0, -2, 0)]
+2026-12-23 20:06:11  sample of 118756 iterations (integer part only, 11.1 s = 94 microseconds per iteration): 117936 hit a valid key (99.3%), 1 distinct keys seen
+2026-12-23 20:06:47  ORIGINAL G2_FC_dict_E: 35.8 s (0.60 min)   (max RSS 0.63 GB)
+2026-12-23 20:06:47  nonzero keys: 0 of 5
+2026-12-23 20:07:30  cProfile of the original function (top 18 by own time):
+         66969906 function calls in 43.399 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1   25.514   25.514   43.399   43.399 <string>:1391(G2_FC_dict_E)
+  5052125    6.014    0.000    7.651    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:2252(_element_constructor_)
+   251759    2.090    0.000    2.163    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/matrix/matrix_space.py:1067(_element_constructor_)
+  4697026    1.684    0.000    9.083    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:6629(_element_constructor_)
+ 18874544    1.186    0.000    1.186    0.000 {built-in method builtins.isinstance}
+  1732261    0.894    0.000    1.161    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:314(FreeModule)
+    37350    0.737    0.000    1.063    0.000 <string>:54(oct_multiply)
+   978366    0.598    0.000    1.380    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:5980(change_ring)
+ 15082334    0.581    0.000    0.581    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:3073(coordinate_ring)
+   222198    0.562    0.000    1.066    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/sequence.py:76(Sequence)
+  1230058    0.422    0.000    0.471    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:1176(zero_vector)
+     9072    0.287    0.000    1.772    0.000 <string>:97(jordan_sharp)
+  1732261    0.241    0.000    0.241    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:234(create_key)
+  5422557    0.227    0.000    0.227    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:1034(degree)
+    64566    0.175    0.000    0.737    0.000 <string>:68(oct_conjugate)
+   251703    0.174    0.000    0.468    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/matrix/matrix_space.py:733(__classcall__)
+   222198    0.148    0.000    0.170    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/sequence.py:444(__init__)
+   222198    0.146    0.000    0.255    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/numpy/_core/arrayprint.py:57(_make_options_dict)
+   251703    0.143    0.000    0.294    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/matrix/matrix_space.py:69(get_matrix_class)
+     1512    0.134    0.000    2.317    0.002 <string>:126(act_Phi)
+   222198    0.126    0.000    0.442    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/numpy/_core/arrayprint.py:315(_set_printoptions)
+   127494    0.116    0.000    0.128    0.000 <string>:270(<genexpr>)
+  1956732    0.104    0.000    0.104    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:1050(is_sparse)
+   222198    0.096    0.000    0.096    0.000 {built-in method builtins.locals}
+   222198    0.073    0.000    0.106    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/features/__init__.py:98(__classcall__)
+    14166    0.072    0.000    0.209    0.000 {built-in method builtins.sum}
+    27216    0.068    0.000    0.068    0.000 <string>:65(oct_norm)
+   222198    0.067    0.000    0.185    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/features/__init__.py:81(__call__)
+   251687    0.053    0.000    0.080    0.000 <frozen importlib._bootstrap>:1409(_handle_fromlist)
+   222198    0.049    0.000    0.491    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/numpy/_core/arrayprint.py:122(set_printoptions)
+   945450    0.049    0.000    0.049    0.000 {built-in method builtins.len}
+   978366    0.048    0.000    0.048    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:3557(rank)
+   716056    0.041    0.000    0.041    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/matrix/matrix_space.py:2411(nrows)
+   716056    0.039    0.000    0.039    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/matrix/matrix_space.py:2399(ncols)
+   251671    0.037    0.000    0.058    0.000 <frozen importlib._bootstrap>:648(parent)
+   488067    0.031    0.000    0.031    0.000 {built-in method builtins.hasattr}
+     3024    0.029    0.000    1.801    0.001 <string>:113(jordan_cross)
+   222198    0.027    0.000    0.027    0.000 {method 'set' of '_contextvars.ContextVar' objects}
+      756    0.026    0.000    2.344    0.003 <string>:421(act_exp_Phi)
+    47094    0.026    0.000    0.026    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/sets_cat.py:992(_element_constructor_from_element_class)
+   444396    0.026    0.000    0.026    0.000 {method 'items' of 'dict' objects}
+   222203    0.021    0.000    0.021    0.000 {method 'update' of 'dict' objects}
+   222198    0.021    0.000    0.021    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/features/__init__.py:523(__bool__)
+   251671    0.021    0.000    0.021    0.000 {method 'rpartition' of 'str' objects}
+   222198    0.020    0.000    0.020    0.000 {method 'get' of 'dict' objects}
+   103428    0.020    0.000    0.026    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/algebras/quatalg/quaternion_algebra.py:1257(__hash__)
+   222198    0.015    0.000    0.015    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/features/__init__.py:172(is_present)
+   251807    0.014    0.000    0.014    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/matrix/matrix_space.py:2119(is_sparse)
+   103428    0.014    0.000    0.014    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/algebras/quatalg/quaternion_algebra.py:636(is_exact)
+   222198    0.013    0.000    0.013    0.000 {method 'get' of '_contextvars.ContextVar' objects}
+   222198    0.012    0.000    0.012    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/sequence.py:749(universe)
+      108    0.011    0.000    2.375    0.022 <string>:504(delta_E)
+   118757    0.009    0.000    0.009    0.000 {method 'keys' of 'dict' objects}
+     3186    0.008    0.000    0.394    0.000 <string>:121(jordan_pairing)
+    14166    0.008    0.000    0.221    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/misc/functional.py:412(symbolic_sum)
+   103428    0.007    0.000    0.007    0.000 {built-in method builtins.hash}
+    14166    0.007    0.000    0.229    0.000 <string>:268(matrix_list_to_matrix)
+    10134    0.007    0.000    0.410    0.000 <string>:73(oct_pairing)
+      756    0.004    0.000    0.019    0.000 <string>:413(Vj)
+    10134    0.004    0.000    0.004    0.000 <string>:62(oct_trace)
+    14166    0.001    0.000    0.001    0.000 {built-in method builtins.max}
+        8    0.001    0.000    0.026    0.003 <string>:152(octonion_to_vector)
+       54    0.001    0.000    2.383    0.044 <string>:526(jordan_pairing_E)
+        8    0.000    0.000    0.022    0.003 <string>:140(oct_gram_basis)
+        1    0.000    0.000    0.000    0.000 <string>:470(initialize_dict4)
+        1    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/functions/other.py:135(_eval_floor_ceil)
+       39    0.000    0.000    0.000    0.000 <string>:51(disc_cubic)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        8    0.000    0.000    0.000    0.000 {built-in method time.process_time}
+       16    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/fields.py:64(__contains__)
+        8    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/misc/verbose.py:115(verbose)
+        8    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/misc/timing.py:37(cputime)
+        5    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/rings.py:906(__pow__)
+        1    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/functions/other.py:585(__call__)
+        3    0.000    0.000    0.000    0.000 {built-in method builtins.getattr}
+        2    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/factorization.py:326(__getitem__)
+        1    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/proof/proof.py:209(get_flag)
+        1    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/factorization_integer.py:30(__init__)
+        1    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/fields.py:208(is_field)
+        1    0.000    0.000    0.000    0.000 /Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/sets_cat.py:1912(is_finite)
+
+
+
+2026-12-23 20:07:30  ---- n = 5 ----
+2026-12-23 20:07:44  short vectors: 14.1 s, flatten: 0.1 s, number of vectors = 1618815   (max RSS so far 3.80 GB)
+2026-12-23 20:07:44  vectors per norm 0..5: [1, 0, 0, 1640, 119574, 1497600]
+2026-12-23 20:08:03  vec_list_to_dict2: 18.5 s;  groups = 49523,  loop iterations (vectors with B in {0,1}) = 867556  (53.6% of all vectors)
+2026-12-23 20:08:03  group sizes: min 1, median 2, max 2341   (max RSS so far 3.80 GB)
+2026-12-23 20:08:21  distinct keys seen in sample (first 10): [(0, -2, 0), (1, -2, -1), (1, -2, 0)]
+2026-12-23 20:08:21  sample of 200316 iterations (integer part only, 18.1 s = 91 microseconds per iteration): 200151 hit a valid key (99.9%), 3 distinct keys seen
+2026-12-23 20:12:29  ORIGINAL G2_FC_dict_E: 247.3 s (4.12 min)   (max RSS 3.80 GB)
+2026-12-23 20:12:29  nonzero keys: 1 of 8
+2026-12-23 20:12:29     (1, -2, -1) -> ['0', '0', '-54182510828775/256*t + 2462914684125/32', '846359765655833835/32768*t + 24231898811060229555/65536']
+2026-12-23 20:12:29  ==== done ====
