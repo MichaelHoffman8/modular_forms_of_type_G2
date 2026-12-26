@@ -6,3 +6,11 @@
 2026-12-26 12:50:42  nonzero keys: ['(0, -4, -2)', '(0, -4, -1)', '(0, -4, 1)', '(0, -4, 2)', '(0, -3, -1)', '(0, -3, 1)', '(1, -4, -3)', '(1, -4, -2)', '(1, -4, -1)', '(1, -4, 1)', '(1, -3, -1)', '(1, -2, -1)']
 2026-12-26 12:50:42  (comparison with earlier results skipped: JSONDecodeError('Expecting value: line 4 column 3 (char 26)'))
 2026-12-26 12:50:42  done
+2026-12-26 13:08:13  n=8: found an unreadable/incomplete file, it will be recomputed
+2026-12-26 13:08:13  ==== n = 8, 10 processes ====
+2026-12-26 13:13:24  n=8 finished in 311.3 s (5.2 min), saved to reference_E/E_v3_n8.json
+2026-12-26 13:13:24  nonzero keys: ['(0, -4, -2)', '(0, -4, -1)', '(0, -4, 1)', '(0, -4, 2)', '(0, -3, -1)', '(0, -3, 1)', '(1, -3, -1)', '(1, -2, -1)']
+2026-12-26 13:13:24  compared with the saved n=7 result: 16 shared keys, 0 differ -> OK
+2026-12-26 13:13:24  compared with the saved n=9 result: 23 shared keys, 0 differ -> OK
+2026-12-26 13:13:24  n=9 already done, skipping
+2026-12-26 13:13:24  done
