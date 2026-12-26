@@ -18,7 +18,8 @@ def read_saved():
     d = {}
     for f in glob.glob(os.path.join(OUT, "E_v3_n*.json")):
         j = json.load(open(f))
-        d[int(j["n"])] = j["values"]
+        m = int(os.path.basename(f)[len("E_v3_n"):-len(".json")])
+        d[m] = j["values"] if "values" in j else j          # new format, or the flat format written by test_E_v3.sage
     return d
 for n in N_RUN:
     n = int(n)
@@ -33,11 +34,15 @@ for n in N_RUN:
         log("STOPPED at n=%d: %s" % (n, str(e)[:600])); break
     dt = time.perf_counter() - t0
     vals = {str(k): [str(z) for z in v] for k, v in res.items()}
-    saved = read_saved()
-    for m in sorted(saved):
-        if m < n:
-            changed = [k for k in saved[m] if vals.get(k) != saved[m][k]]
-            log("keys shared with the saved n=%d result: %d changed -> %s" % (m, len(changed), "OK" if not changed else "PROBLEM"))
-    json.dump({"n": n, "m_list": M_LIST, "seconds": dt, "values": vals}, open(path, "w"), indent=1)
-    log("n=%d finished in %.1f s (%.1f min). nonzero keys: %s" % (n, dt, dt / 60.0, [k for k, v in vals.items() if any(z != '0' for z in v)]))
+    json.dump({"n": n, "m_list": M_LIST, "seconds": dt, "values": vals}, open(path, "w"), indent=1)     # save FIRST
+    log("n=%d finished in %.1f s (%.1f min), saved to %s" % (n, dt, dt / 60.0, path))
+    log("nonzero keys: %s" % ([k for k, v in vals.items() if any(z != '0' for z in v)],))
+    try:
+        saved = read_saved()
+        for m in sorted(saved):
+            if m < n:
+                changed = [k for k in saved[m] if vals.get(k) != saved[m][k]]
+                log("keys shared with the saved n=%d result: %d changed -> %s" % (m, len(changed), "OK" if not changed else "PROBLEM"))
+    except Exception as e:
+        log("(comparison with earlier results skipped: %r)" % (e,))
 log("done")
