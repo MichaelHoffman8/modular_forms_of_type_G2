@@ -4,7 +4,7 @@
 # Needs: g2_motives_copy.sage with the E_v1 ... E_v5 AND E_v5b blocks pasted at the end (in that order), g2_enum.pyx, g2_erows.pyx, g2_efused.pyx.
 # Run:   caffeinate -dims sage run_E_v5.sage
 import time, os, json, glob, datetime
-N_RUN = [10, 11]    # later: 12, 13
+N_RUN = [12, 13]    # later: 12, 13
 NPROC = 10
 NBATCH = 60
 M_LIST = [1, 3, 5, 7]
