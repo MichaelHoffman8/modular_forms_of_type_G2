@@ -1,0 +1,11 @@
+14:06:27  scales: dX=8 dY=8  dB=1 dC=1 dT=1
+14:06:27  T (8x8x8 trilinear): 214/512 nonzero, max |entry| 2
+14:06:27  Mb (beta trilinear): 50/64 nonzero, max |entry| 2
+14:06:27  X: s 5/6 nonzero, max |entry| 27 | p 47/54 nonzero, max |entry| 48
+14:06:27     X: q1 16/16 nonzero, max |entry| 32 | M1 re 64/64 nonzero, max |entry| 36 | M1 im 64/64 nonzero, max |entry| 44
+14:06:27     X: q2 16/16 nonzero, max |entry| 45 | M2 re 63/64 nonzero, max |entry| 42 | M2 im 64/64 nonzero, max |entry| 46
+14:06:27     X: q3 11/16 nonzero, max |entry| 28 | M3 re 55/64 nonzero, max |entry| 24 | M3 im 48/64 nonzero, max |entry| 32
+14:06:27  Y: s 5/6 nonzero, max |entry| 32 | p 49/54 nonzero, max |entry| 86
+14:06:27     Y: q1 16/16 nonzero, max |entry| 42 | M1 re 60/64 nonzero, max |entry| 42 | M1 im 61/64 nonzero, max |entry| 62
+14:06:27     Y: q2 14/16 nonzero, max |entry| 33 | M2 re 60/64 nonzero, max |entry| 34 | M2 im 64/64 nonzero, max |entry| 33
+14:06:27     Y: q3 12/16 nonzero, max |entry| 28 | M3 re 59/64 nonzero, max |entry| 36 | M3 im 48/64 nonzero, max |entry| 24
