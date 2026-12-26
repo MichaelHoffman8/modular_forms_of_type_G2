@@ -2,9 +2,9 @@
 # Needs the same files as test_E_v3.sage (E_v1, E_v2, E_v3 blocks pasted in g2_motives_copy.sage; g2_enum.pyx).
 # Run:   caffeinate -dims sage diag_K.sage      (about 2-3 minutes)
 import time, os, json, random, datetime
-N = 8                    # shell size used for the sample
-NPIECES = 40             # random pieces of the enumeration tree that are sampled
-STAT_ROWS = 40000        # rows per piece used for the size statistics
+N = int(8)                    # shell size used for the sample
+NPIECES = int(40)             # random pieces of the enumeration tree that are sampled
+STAT_ROWS = int(40000)        # rows per piece used for the size statistics
 M_LIST = [1, 3, 5, 7]
 OUT = "reference_E"
 os.makedirs(OUT, exist_ok=True)
@@ -28,7 +28,7 @@ for name, S in (("X", SX), ("Y", SY)):
         log("   %s: q%d %s | M%d re %s | M%d im %s" % (name, i + 1, dens(np.stack(S['q'][i])), i + 1, dens(S['M'][i][0]), i + 1, dens(S['M'][i][1])))
 # ---- sample pieces of the enumeration tree
 prefixes = G2Enum(ctx['Mr'], float(N) + 0.5).prefixes(5)
-rnd = random.Random(1)
+rnd = random.Random(int(1))
 chosen = rnd.sample(range(len(prefixes)), NPIECES)
 tot = {'enum': 0.0, 'map': 0.0, 'vec': 0, 'rows': 0}
 for k in _E_V1_TIMING: _E_V1_TIMING[k] = 0.0 if k != 'rows' else 0
