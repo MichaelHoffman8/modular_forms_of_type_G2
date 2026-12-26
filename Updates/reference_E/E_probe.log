@@ -1,0 +1,21 @@
+20:18:11  ring of X[0]: Number Field in t with defining polynomial x^2 + 1 with t = 1*I
+20:18:11  defining polynomial: x^2 + 1
+20:18:11  X[0:3] = [-5/4*t + 3/4, -2, -9/8*t + 27/8]
+20:18:11  Y[0:3] = [7/4*t + 3/4, 4, -9/8*t - 21/8]
+20:18:11  ---- n = 4 ----
+20:18:54  probed 89588 iterations in 40.8 s; parent of val: Number Field in t with defining polynomial x^2 + 1 with t = 1*I
+20:18:54  valid keys for this n: [(0, -2, -1), (0, -2, 0), (0, -2, 1), (0, -1, 0), (1, -1, 0)]
+20:18:54  columns: norm l | key (B,C,D) | b^2-2c==l ? | in dict ? | count | #val==0 | #distinct val
+20:18:54    l=3  key=(1,-1,-1)  b^2-2c==l: True  in dict: False  count=774  zeros=774  distinct=1
+20:18:54    l=4  key=(0,-2,0)  b^2-2c==l: True  in dict: True  count=88814  zeros=1  distinct=83235
+20:18:54  TOTAL 89588 iterations, 775 with val==0 (0.9%), sum of distinct values per key = 83236
+20:18:55  ---- n = 5 ----
+20:20:13  probed 100000 iterations in 45.1 s; parent of val: Number Field in t with defining polynomial x^2 + 1 with t = 1*I
+20:20:13  valid keys for this n: [(0, -2, -1), (0, -2, 0), (0, -2, 1), (0, -1, 0), (1, -2, -2), (1, -2, -1), (1, -2, 0), (1, -1, 0)]
+20:20:13  columns: norm l | key (B,C,D) | b^2-2c==l ? | in dict ? | count | #val==0 | #distinct val
+20:20:13    l=3  key=(1,-1,-1)  b^2-2c==l: True  in dict: False  count=15  zeros=15  distinct=1
+20:20:13    l=4  key=(0,-2,0)  b^2-2c==l: True  in dict: True  count=15188  zeros=0  distinct=15017
+20:20:13    l=5  key=(1,-2,-1)  b^2-2c==l: True  in dict: True  count=62236  zeros=1  distinct=54773
+20:20:13    l=5  key=(1,-2,0)  b^2-2c==l: True  in dict: True  count=22561  zeros=0  distinct=22248
+20:20:13  TOTAL 100000 iterations, 16 with val==0 (0.0%), sum of distinct values per key = 92039
+20:20:13  done
