@@ -34,7 +34,12 @@ for n in N_RUN:
         log("STOPPED at n=%d: %s" % (n, str(e)[:600])); break
     dt = time.perf_counter() - t0
     vals = {str(k): [str(z) for z in v] for k, v in res.items()}
-    json.dump({"n": n, "m_list": M_LIST, "seconds": dt, "values": vals}, open(path, "w"), indent=1)     # save FIRST
+    try:
+        save(res, os.path.join(OUT, "E_v3_n%d.sobj" % n))                                  # raw Sage object, saved first
+    except Exception as e:
+        log("(sobj save failed: %r)" % (e,))
+    json.dump({"n": int(n), "m_list": [int(m) for m in M_LIST], "seconds": float(dt), "values": vals},
+              open(path, "w"), indent=1, default=str)                                      # then the readable file
     log("n=%d finished in %.1f s (%.1f min), saved to %s" % (n, dt, dt / 60.0, path))
     log("nonzero keys: %s" % ([k for k, v in vals.items() if any(z != '0' for z in v)],))
     try:
