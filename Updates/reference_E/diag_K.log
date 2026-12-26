@@ -9,3 +9,21 @@
 14:06:27     Y: q1 16/16 nonzero, max |entry| 42 | M1 re 60/64 nonzero, max |entry| 42 | M1 im 61/64 nonzero, max |entry| 62
 14:06:27     Y: q2 14/16 nonzero, max |entry| 33 | M2 re 60/64 nonzero, max |entry| 34 | M2 im 64/64 nonzero, max |entry| 33
 14:06:27     Y: q3 12/16 nonzero, max |entry| 28 | M3 re 59/64 nonzero, max |entry| 36 | M3 im 48/64 nonzero, max |entry| 24
+14:10:18  scales: dX=8 dY=8  dB=1 dC=1 dT=1
+14:10:18  T (8x8x8 trilinear): 214/512 nonzero, max |entry| 2
+14:10:18  Mb (beta trilinear): 50/64 nonzero, max |entry| 2
+14:10:18  X: s 5/6 nonzero, max |entry| 27 | p 47/54 nonzero, max |entry| 48
+14:10:18     X: q1 16/16 nonzero, max |entry| 32 | M1 re 64/64 nonzero, max |entry| 36 | M1 im 64/64 nonzero, max |entry| 44
+14:10:18     X: q2 16/16 nonzero, max |entry| 45 | M2 re 63/64 nonzero, max |entry| 42 | M2 im 64/64 nonzero, max |entry| 46
+14:10:18     X: q3 11/16 nonzero, max |entry| 28 | M3 re 55/64 nonzero, max |entry| 24 | M3 im 48/64 nonzero, max |entry| 32
+14:10:18  Y: s 5/6 nonzero, max |entry| 32 | p 49/54 nonzero, max |entry| 86
+14:10:18     Y: q1 16/16 nonzero, max |entry| 42 | M1 re 60/64 nonzero, max |entry| 42 | M1 im 61/64 nonzero, max |entry| 62
+14:10:18     Y: q2 14/16 nonzero, max |entry| 33 | M2 re 60/64 nonzero, max |entry| 34 | M2 im 64/64 nonzero, max |entry| 33
+14:10:18     Y: q3 12/16 nonzero, max |entry| 28 | M3 re 59/64 nonzero, max |entry| 36 | M3 im 48/64 nonzero, max |entry| 24
+14:10:27  ---- sample: 40 pieces of 12057, 5229744 vectors, 3996384 loop rows (76%) ----
+14:10:27  time split (single process, seconds):  enumeration 0.96 | map+filter 0.63 | arithmetic 4.62 | exact power sums 2.86
+14:10:27  per vector: enumeration 0.183 us, map+filter 0.120 us;   per loop row: arithmetic 1.156 us, power sums 0.717 us
+14:10:27  sizes of the integers (n=8 sample, 208192 rows):  max |XE'| 105, |XT'| 117, |YE'| 126, |YT'| 148
+14:10:27  |val'| (max of re,im):  median 1860, 99.99% 9596, max 11124  (log2 max = 13.4; val'^7 then has about 94 bits)
+14:10:27  n=8: symmetry (0,c,-d) <-> (0,c,d) checked on 5 key pairs: 0 violations
+14:10:27  n=9: symmetry (0,c,-d) <-> (0,c,d) checked on 5 key pairs: 0 violations
