@@ -4,7 +4,7 @@
 # Run:   caffeinate -dims sage test_E_v5.sage
 import time, os, json, resource, sys
 NPROC = 10
-N_LIST = [4, 5, 6, 7, 8]    # add 9 (v3 needed 20.4 min) once these pass
+N_LIST = [9,10]    # add 9 (v3 needed 20.4 min) once these pass
 M_LIST = [1, 3, 5, 7]
 v4_seconds = {6: 2.9, 7: 13.55, 8: 71.35}
 v3_seconds = {6: 8.42, 7: 39.86, 8: 302.54, 9: 1221.69}      # enumeration+arithmetic times of E_v3, from your runs
