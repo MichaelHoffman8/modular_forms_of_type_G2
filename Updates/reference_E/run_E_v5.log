@@ -12,3 +12,21 @@
 2026-12-26 15:50:32  compared with the saved n=9 result: 30 shared keys, 0 differ -> OK
 2026-12-26 15:50:32  compared with the saved n=10 result: 39 shared keys, 0 differ -> OK
 2026-12-26 15:50:32  done
+2026-12-26 15:54:45  ==== n = 12, 10 processes, 60 batches ====
+2026-12-26 17:20:41  n=12 finished (this session 5156.5 s = 85.9 min), saved to reference_E/E_v5_n12.json
+2026-12-26 17:20:41  nonzero keys: ['(0, -6, -3)', '(0, -6, -2)', '(0, -6, -1)', '(0, -6, 1)', '(0, -6, 2)', '(0, -6, 3)', '(0, -5, -3)', '(0, -5, -1)', '(0, -5, 1)', '(0, -5, 3)', '(0, -4, -2)', '(0, -4, -1)', '(0, -4, 1)', '(0, -4, 2)', '(0, -3, -1)', '(0, -3, 1)', '(1, -5, -4)', '(1, -5, -3)', '(1, -5, -1)', '(1, -5, 1)', '(1, -5, 2)', '(1, -4, -3)', '(1, -4, -2)', '(1, -4, -1)', '(1, -4, 1)', '(1, -3, -1)', '(1, -2, -1)']
+2026-12-26 17:20:41  compared with the saved n=7 result: 16 shared keys, 0 differ -> OK
+2026-12-26 17:20:41  compared with the saved n=8 result: 23 shared keys, 0 differ -> OK
+2026-12-26 17:20:41  compared with the saved n=9 result: 30 shared keys, 0 differ -> OK
+2026-12-26 17:20:41  compared with the saved n=10 result: 39 shared keys, 0 differ -> OK
+2026-12-26 17:20:41  compared with the saved n=11 result: 48 shared keys, 0 differ -> OK
+2026-12-26 17:20:41  ==== n = 13, 10 processes, 60 batches ====
+2026-12-26 21:16:02  n=13 finished (this session 14120.7 s = 235.3 min), saved to reference_E/E_v5_n13.json
+2026-12-26 21:16:02  nonzero keys: ['(0, -6, -3)', '(0, -6, -2)', '(0, -6, -1)', '(0, -6, 1)', '(0, -6, 2)', '(0, -6, 3)', '(0, -5, -3)', '(0, -5, -1)', '(0, -5, 1)', '(0, -5, 3)', '(0, -4, -2)', '(0, -4, -1)', '(0, -4, 1)', '(0, -4, 2)', '(0, -3, -1)', '(0, -3, 1)', '(1, -6, -7)', '(1, -6, -5)', '(1, -6, -4)', '(1, -6, -3)', '(1, -6, -2)', '(1, -6, -1)', '(1, -6, 1)', '(1, -6, 2)', '(1, -6, 3)', '(1, -5, -4)', '(1, -5, -3)', '(1, -5, -1)', '(1, -5, 1)', '(1, -5, 2)', '(1, -4, -3)', '(1, -4, -2)', '(1, -4, -1)', '(1, -4, 1)', '(1, -3, -1)', '(1, -2, -1)']
+2026-12-26 21:16:02  compared with the saved n=7 result: 16 shared keys, 0 differ -> OK
+2026-12-26 21:16:02  compared with the saved n=8 result: 23 shared keys, 0 differ -> OK
+2026-12-26 21:16:02  compared with the saved n=9 result: 30 shared keys, 0 differ -> OK
+2026-12-26 21:16:02  compared with the saved n=10 result: 39 shared keys, 0 differ -> OK
+2026-12-26 21:16:02  compared with the saved n=11 result: 48 shared keys, 0 differ -> OK
+2026-12-26 21:16:02  compared with the saved n=12 result: 59 shared keys, 0 differ -> OK
+2026-12-26 21:16:02  done
