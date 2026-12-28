@@ -71,4 +71,4 @@ except BaseException:
     meta["traceback"] = traceback.format_exc()
     print("[worker] FAILED:\n" + meta["traceback"], flush=True)
 RU.write_json_atomic(META, meta)
-sys.exit(0 if meta["status"] == "ok" else 1)
+os._exit(int(0) if meta["status"] == "ok" else int(1))   # (the Sage preparser turns a plain 0 or 1 into a Sage Integer, which sys.exit treats as an error message)

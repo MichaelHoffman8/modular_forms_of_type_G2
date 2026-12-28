@@ -1,0 +1,31 @@
+{
+ "function": "E_v5",
+ "n": 6,
+ "nproc": 10,
+ "status": "ok",
+ "m_list": [
+  1,
+  3,
+  5,
+  7
+ ],
+ "rss_before_mb": 489.625,
+ "seconds": 3.10743812500732,
+ "peak_self_mb": 498.203125,
+ "peak_child_mb": 158.75,
+ "keys": 11,
+ "nonzero_keys": 3,
+ "checks": [
+  "compared with this run's E_v5_n3.json: 2 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n4.json: 5 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n5.json: 8 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n7.json: 11 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n8.json: 11 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n9.json: 11 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n10.json: 11 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n11.json: 11 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n12.json: 11 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n13.json: 11 shared keys, 0 differ -> OK"
+ ],
+ "checks_ok": true
+}

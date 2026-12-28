@@ -1,0 +1,9 @@
+G2_FC_dict_E_v5, m_list = [1,3,5,7]
+  n   total s     work s         vectors      key contrib.  keys  nonz |  before    parent    worker  tree sum  tree max
+(memory columns in MB; 'work s' = enumeration + arithmetic only, E function only; total s includes the set-up)
+
+G2_FC_dict_I_v6, m_list = [2]
+  n   total s     work s         vectors      key contrib.  keys  nonz |  before    parent    worker  tree sum  tree max
+(memory columns in MB; 'work s' = enumeration + arithmetic only, E function only; total s includes the set-up)
+
+consistency checks (values of a key must not depend on n; every run compared with all other saved runs):

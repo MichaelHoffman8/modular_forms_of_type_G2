@@ -1,0 +1,56 @@
+Compiling g2_enum.pyx...
+ld: warning: duplicate -rpath '/Users/michael/miniforge3/envs/sage/lib' ignored
+ld: warning: duplicate -rpath '/Users/michael/miniforge3/envs/sage/lib' ignored
+Compiling g2_erows.pyx...
+ld: warning: duplicate -rpath '/Users/michael/miniforge3/envs/sage/lib' ignored
+ld: warning: duplicate -rpath '/Users/michael/miniforge3/envs/sage/lib' ignored
+Compiling g2_efused.pyx...
+ld: warning: duplicate -rpath '/Users/michael/miniforge3/envs/sage/lib' ignored
+ld: warning: duplicate -rpath '/Users/michael/miniforge3/envs/sage/lib' ignored
+/Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:279: UserWarning: You are constructing a free module
+over a noncommutative ring. Sage does not have a concept
+of left/right and both sided modules, so be careful.
+It's also not guaranteed that all multiplications are
+done from the right side.
+  warn("You are constructing a free module\n"
+/Users/michael/miniforge3/envs/sage/lib/python3.14/site-packages/sage/modules/free_module.py:2093: UserWarning: You are constructing a free module
+over a noncommutative ring. Sage does not have a concept
+of left/right and both sided modules, so be careful.
+It's also not guaranteed that all multiplications are
+done from the right side.
+  warn("You are constructing a free module\n"
+[worker] E_v5 n=8 nproc=10: starting; memory before the computation 486 MB
+   ... 320 / 6029 pieces done, 7 s elapsed
+   ... 640 / 6029 pieces done, 8 s elapsed
+   ... 960 / 6029 pieces done, 9 s elapsed
+   ... 1280 / 6029 pieces done, 9 s elapsed
+   ... 1600 / 6029 pieces done, 11 s elapsed
+   ... 1920 / 6029 pieces done, 15 s elapsed
+   ... 2240 / 6029 pieces done, 20 s elapsed
+   ... 2560 / 6029 pieces done, 21 s elapsed
+   ... 2880 / 6029 pieces done, 21 s elapsed
+   ... 3200 / 6029 pieces done, 22 s elapsed
+   ... 3520 / 6029 pieces done, 24 s elapsed
+   ... 3840 / 6029 pieces done, 25 s elapsed
+   ... 4160 / 6029 pieces done, 26 s elapsed
+   ... 4480 / 6029 pieces done, 26 s elapsed
+   ... 4800 / 6029 pieces done, 26 s elapsed
+   ... 5120 / 6029 pieces done, 26 s elapsed
+   ... 5440 / 6029 pieces done, 26 s elapsed
+   ... 5760 / 6029 pieces done, 26 s elapsed
+E_v5: 10 processes, half=True, enumeration+kernel 26.47 s; vectors 715239099, key contributions 550843254
+[worker] E_v5 n=8 finished in 28.33 s (0.47 min); 23 keys, 8 nonzero
+[worker] memory: before 486 MB, peak of the parent 495 MB, peak of the largest worker process 157 MB
+[worker] compared with this run's E_v5_n3.json: 2 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n4.json: 5 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n5.json: 8 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n6.json: 11 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n7.json: 16 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v3_n7.json: 16 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v3_n8.json: 23 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v3_n9.json: 23 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v5_n10.json: 23 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v5_n11.json: 23 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v5_n12.json: 23 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v5_n13.json: 23 shared keys, 0 differ -> OK
+0

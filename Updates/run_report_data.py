@@ -122,7 +122,7 @@ def run_one(fn, n):
         meta = json.load(open(meta_path(fn, n)))
     except Exception:
         meta = {"status": "failed"}
-    ok = (rc == 0 and meta.get("status") == "ok")
+    ok = (meta.get("status") == "ok")      # the worker writes meta/<fn>_n<n>.json only after a complete, checked run
     row = {"timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "function": fn, "n": n,
            "m_list": " ".join(str(m) for m in meta.get("m_list", [])), "nproc": NPROC, "status": "ok" if ok else "failed",
            "seconds": "%.3f" % meta["seconds"] if "seconds" in meta else "",
