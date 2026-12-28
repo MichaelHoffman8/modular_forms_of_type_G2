@@ -1,0 +1,10 @@
+{
+ "function": "I_v6",
+ "n": 4,
+ "nproc": 10,
+ "status": "failed",
+ "m_list": [
+  2
+ ],
+ "traceback": "Traceback (most recent call last):\n  File \"/var/folders/5f/m15d61254m58dnh653djhswm0000gn/T/sage_6nagv460/report_workernl66g990.sage.py\", line 35, in <module>\n    G2_FC_dict_I_v6(_sage_const_3 , M_LIST, X1, Y1, nproc=NPROC)          # warm-up (not timed, as in run_all_m2.sage)\n    ^^^^^^^^^^^^^^^\nNameError: name 'G2_FC_dict_I_v6' is not defined\n"
+}

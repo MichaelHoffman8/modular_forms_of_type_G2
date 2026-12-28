@@ -20,3 +20,38 @@ It's also not guaranteed that all multiplications are
 done from the right side.
   warn("You are constructing a free module\n"
 [worker] E_v5 n=9 nproc=10: starting; memory before the computation 487 MB
+   ... 420 / 8369 pieces done, 28 s elapsed
+   ... 840 / 8369 pieces done, 33 s elapsed
+   ... 1260 / 8369 pieces done, 33 s elapsed
+   ... 1680 / 8369 pieces done, 34 s elapsed
+   ... 2100 / 8369 pieces done, 43 s elapsed
+   ... 2520 / 8369 pieces done, 61 s elapsed
+   ... 2940 / 8369 pieces done, 78 s elapsed
+   ... 3360 / 8369 pieces done, 84 s elapsed
+   ... 3780 / 8369 pieces done, 84 s elapsed
+   ... 4200 / 8369 pieces done, 86 s elapsed
+   ... 4620 / 8369 pieces done, 94 s elapsed
+   ... 5040 / 8369 pieces done, 103 s elapsed
+   ... 5460 / 8369 pieces done, 104 s elapsed
+   ... 5880 / 8369 pieces done, 104 s elapsed
+   ... 6300 / 8369 pieces done, 105 s elapsed
+   ... 6720 / 8369 pieces done, 107 s elapsed
+   ... 7140 / 8369 pieces done, 107 s elapsed
+   ... 7560 / 8369 pieces done, 108 s elapsed
+   ... 7980 / 8369 pieces done, 108 s elapsed
+E_v5: 10 processes, half=True, enumeration+kernel 107.74 s; vectors 3260065467, key contributions 1808020854
+[worker] E_v5 n=9 finished in 109.59 s (1.83 min); 30 keys, 12 nonzero
+[worker] memory: before 487 MB, peak of the parent 497 MB, peak of the largest worker process 158 MB
+[worker] compared with this run's E_v5_n3.json: 2 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n4.json: 5 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n5.json: 8 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n6.json: 11 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n7.json: 16 shared keys, 0 differ -> OK
+[worker] compared with this run's E_v5_n8.json: 23 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v3_n7.json: 16 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v3_n8.json: 23 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v3_n9.json: 30 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v5_n10.json: 30 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v5_n11.json: 30 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v5_n12.json: 30 shared keys, 0 differ -> OK
+[worker] compared with reference_E/E_v5_n13.json: 30 shared keys, 0 differ -> OK

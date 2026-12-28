@@ -94,3 +94,65 @@
 2026-12-27 17:24:49  E_v5 n=8 FAILED (exit code 1); see report_data/out/E_v5_n8.out
 2026-12-27 17:24:49  ==== E_v5  n=9  (10 processes) ====
 2026-12-27 17:24:57     [worker] E_v5 n=9 nproc=10: starting; memory before the computation 487 MB
+2026-12-27 17:26:14  ==== start: E_v5 n=[3, 4, 5, 6, 7, 8, 9, 10], I_v6 n=[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], 10 processes ====
+2026-12-27 17:26:14  E_v5 n=3 already done, skipping
+2026-12-27 17:26:14  E_v5 n=4 already done, skipping
+2026-12-27 17:26:14  E_v5 n=5 already done, skipping
+2026-12-27 17:26:14  E_v5 n=6 already done, skipping
+2026-12-27 17:26:14  E_v5 n=7 already done, skipping
+2026-12-27 17:26:14  E_v5 n=8 already done, skipping
+2026-12-27 17:26:14  ==== E_v5  n=9  (10 processes) ====
+2026-12-27 17:26:22     [worker] E_v5 n=9 nproc=10: starting; memory before the computation 487 MB
+2026-12-27 17:28:12     E_v5: 10 processes, half=True, enumeration+kernel 107.74 s; vectors 3260065467, key contributions 1808020854
+2026-12-27 17:28:12     [worker] E_v5 n=9 finished in 109.59 s (1.83 min); 30 keys, 12 nonzero
+2026-12-27 17:28:12     [worker] memory: before 487 MB, peak of the parent 497 MB, peak of the largest worker process 158 MB
+2026-12-27 17:28:12     [worker] compared with this run's E_v5_n3.json: 2 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with this run's E_v5_n4.json: 5 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with this run's E_v5_n5.json: 8 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with this run's E_v5_n6.json: 11 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with this run's E_v5_n7.json: 16 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with this run's E_v5_n8.json: 23 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with reference_E/E_v3_n7.json: 16 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with reference_E/E_v3_n8.json: 23 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with reference_E/E_v3_n9.json: 30 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with reference_E/E_v5_n10.json: 30 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with reference_E/E_v5_n11.json: 30 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with reference_E/E_v5_n12.json: 30 shared keys, 0 differ -> OK
+2026-12-27 17:28:12     [worker] compared with reference_E/E_v5_n13.json: 30 shared keys, 0 differ -> OK
+2026-12-27 17:28:12  E_v5 n=9: 109.595 s, memory before 487 MB, parent peak 497 MB, largest worker 158 MB, tree sum peak 893 MB; checks OK
+2026-12-27 17:28:12  ==== E_v5  n=10  (10 processes) ====
+2026-12-27 17:28:20     [worker] E_v5 n=10 nproc=10: starting; memory before the computation 488 MB
+2026-12-27 17:34:24     E_v5: 10 processes, half=True, enumeration+kernel 362.52 s; vectors 12776599227, key contributions 8808701814
+2026-12-27 17:34:24     [worker] E_v5 n=10 finished in 364.39 s (6.07 min); 39 keys, 16 nonzero
+2026-12-27 17:34:24     [worker] memory: before 488 MB, peak of the parent 498 MB, peak of the largest worker process 158 MB
+2026-12-27 17:34:24     [worker] compared with this run's E_v5_n3.json: 2 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with this run's E_v5_n4.json: 5 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with this run's E_v5_n5.json: 8 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with this run's E_v5_n6.json: 11 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with this run's E_v5_n7.json: 16 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with this run's E_v5_n8.json: 23 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with this run's E_v5_n9.json: 30 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with reference_E/E_v3_n7.json: 16 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with reference_E/E_v3_n8.json: 23 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with reference_E/E_v3_n9.json: 30 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with reference_E/E_v5_n10.json: 39 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with reference_E/E_v5_n11.json: 39 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with reference_E/E_v5_n12.json: 39 shared keys, 0 differ -> OK
+2026-12-27 17:34:24     [worker] compared with reference_E/E_v5_n13.json: 39 shared keys, 0 differ -> OK
+2026-12-27 17:34:25  E_v5 n=10: 364.389 s, memory before 488 MB, parent peak 498 MB, largest worker 158 MB, tree sum peak 904 MB; checks OK
+2026-12-27 17:34:25  ==== I_v6  n=3  (10 processes) ====
+2026-12-27 17:34:30     [worker] FAILED:
+2026-12-27 17:34:30     Traceback (most recent call last):
+2026-12-27 17:34:30     NameError: name 'G2_FC_dict_I_v6' is not defined
+2026-12-27 17:34:30  I_v6 n=3 FAILED (exit code 1); see report_data/out/I_v6_n3.out
+2026-12-27 17:34:30  ==== I_v6  n=4  (10 processes) ====
+2026-12-27 17:34:35     [worker] FAILED:
+2026-12-27 17:34:35     Traceback (most recent call last):
+2026-12-27 17:34:35     NameError: name 'G2_FC_dict_I_v6' is not defined
+2026-12-27 17:34:35  I_v6 n=4 FAILED (exit code 1); see report_data/out/I_v6_n4.out
+2026-12-27 17:34:35  ==== I_v6  n=5  (10 processes) ====
+2026-12-27 17:34:40     [worker] FAILED:
+2026-12-27 17:34:40     Traceback (most recent call last):
+2026-12-27 17:34:40     NameError: name 'G2_FC_dict_I_v6' is not defined
+2026-12-27 17:34:40  I_v6 n=5 FAILED (exit code 1); see report_data/out/I_v6_n5.out
+2026-12-27 17:34:40  ==== I_v6  n=6  (10 processes) ====

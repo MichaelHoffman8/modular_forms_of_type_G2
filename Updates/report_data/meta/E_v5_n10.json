@@ -1,0 +1,35 @@
+{
+ "function": "E_v5",
+ "n": 10,
+ "nproc": 10,
+ "status": "ok",
+ "m_list": [
+  1,
+  3,
+  5,
+  7
+ ],
+ "rss_before_mb": 488.0,
+ "seconds": 364.38858258299297,
+ "peak_self_mb": 498.046875,
+ "peak_child_mb": 158.328125,
+ "keys": 39,
+ "nonzero_keys": 16,
+ "checks": [
+  "compared with this run's E_v5_n3.json: 2 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n4.json: 5 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n5.json: 8 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n6.json: 11 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n7.json: 16 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n8.json: 23 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n9.json: 30 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n7.json: 16 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n8.json: 23 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n9.json: 30 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n10.json: 39 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n11.json: 39 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n12.json: 39 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n13.json: 39 shared keys, 0 differ -> OK"
+ ],
+ "checks_ok": true
+}

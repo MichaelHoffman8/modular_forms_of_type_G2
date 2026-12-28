@@ -2,13 +2,33 @@
  "function": "E_v5",
  "n": 9,
  "nproc": 10,
- "status": "failed",
+ "status": "ok",
  "m_list": [
   1,
   3,
   5,
   7
  ],
- "rss_before_mb": 487.484375,
- "traceback": "Traceback (most recent call last):\n  File \"/var/folders/5f/m15d61254m58dnh653djhswm0000gn/T/sage_sq9kxsrk/report_workerkh16zntl.sage.py\", line 44, in <module>\n    d = G2_FC_dict_E_v5(X1, Y1, N, M_LIST, nproc=NPROC, timing=True)\n  File \"<string>\", line 2139, in G2_FC_dict_E_v5\n  File \"<string>\", line 2112, in _E_run5\n  File \"/Users/michael/miniforge3/envs/sage/lib/python3.14/multiprocessing/queues.py\", line 101, in get\n    res = self._recv_bytes()\n  File \"/Users/michael/miniforge3/envs/sage/lib/python3.14/multiprocessing/connection.py\", line 227, in recv_bytes\n    buf = self._recv_bytes(maxlength)\n  File \"/Users/michael/miniforge3/envs/sage/lib/python3.14/multiprocessing/connection.py\", line 452, in _recv_bytes\n    buf = self._recv(4)\n  File \"/Users/michael/miniforge3/envs/sage/lib/python3.14/multiprocessing/connection.py\", line 417, in _recv\n    chunk = read(handle, to_read)\n  File \"cysignals/signals.pyx\", line 357, in cysignals.signals.python_check_interrupt\nKeyboardInterrupt\n"
+ "rss_before_mb": 487.1875,
+ "seconds": 109.5948511250026,
+ "peak_self_mb": 496.90625,
+ "peak_child_mb": 158.078125,
+ "keys": 30,
+ "nonzero_keys": 12,
+ "checks": [
+  "compared with this run's E_v5_n3.json: 2 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n4.json: 5 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n5.json: 8 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n6.json: 11 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n7.json: 16 shared keys, 0 differ -> OK",
+  "compared with this run's E_v5_n8.json: 23 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n7.json: 16 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n8.json: 23 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v3_n9.json: 30 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n10.json: 30 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n11.json: 30 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n12.json: 30 shared keys, 0 differ -> OK",
+  "compared with reference_E/E_v5_n13.json: 30 shared keys, 0 differ -> OK"
+ ],
+ "checks_ok": true
 }
